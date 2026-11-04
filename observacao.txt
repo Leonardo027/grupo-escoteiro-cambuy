@@ -1,0 +1,43 @@
+================================================================================
+FUNDAÇÃO EDUCACIONAL DO MUNICÍPIO DE ASSIS - FEMA / IMESA
+CURSO DE BACHARELADO EM CIÊNCIA DA COMPUTAÇÃO (BCC)
+PROJETO EXTENSIONISTA INTEGRADO: INTRODUÇÃO À COMPUTAÇÃO & ESTATÍSTICA
+================================================================================
+
+TÍTULO DO PROJETO:
+Desenvolvimento de Website Informativo e Institucional para o Grupo Escoteiro Cambuy - 469/SP
+
+INSTITUIÇÃO PARCEIRA:
+Grupo Escoteiro Cambuy - 469/SP
+CNPJ: 33.942.248/0001-20
+Sede: Centro Social Urbano (CSU / Ecoparque)
+Av. Getúlio Vargas, nº 2665 - Vila Nova Santana, Assis/SP - CEP: 19807-130
+Responsável Técnico na Instituição: Chefe Escoteiro Alexandre Policher Alves
+
+DOCENTES RESPONSÁVEIS:
+- Profa. Ma. Diomara Martins Reigato Barros
+- Profa. Sarah Rabelo de Souza
+
+--------------------------------------------------------------------------------
+OBSERVAÇÃO — COMPONENTES ACADÊMICOS DO GRUPO:
+--------------------------------------------------------------------------------
+1. Arthur Ferreira Vieira
+2. Eduardo Batista dos Santos
+3. Leonardo Borges Cantelle
+4. Lucas Miranda dos Santos
+5. Pedro Gonçalves da Cruz
+
+--------------------------------------------------------------------------------
+ESTRUTURA DO WEBSITE (MÍNIMO DE 5 PÁGINAS + CSS + ASSETS):
+--------------------------------------------------------------------------------
+1. index.html          -> Página Principal (Apresentação, Áreas de Desenvolvimento, Destaque Padrão Ouro, Resumo dos Ramos, Galeria de Atividades e Parceiros)
+2. sobre.html          -> Quem Somos (História, Missão, Visão e Valores, Lei Escoteira [OL], Pilares do Método [UL], Princípios [DL] e Certificação UEB)
+3. ramos.html          -> Ramos Escoteiros (Lobinho, Escoteiro, Sênior e Pioneiro com metas pedagógicas, imagens e Tabela Comparativa completa [TABLE])
+4. transparencia.html  -> Portal da Transparência (Dados da OSC, Tabela de Dirigentes 2025-2027, Tabela Histórica 2023-2025 e Termos de Fomento 32/2025 e 14/2024)
+5. contato.html        -> Contato & Inscrição (Endereço, Horários, Redes Sociais e Formulário Completo com inputs text, email, tel, date, radio, checkbox, select, textarea, hidden, submit e reset)
+6. styles/style.css    -> Folha de estilos padronizada (Variáveis :root, Reset CSS, Flexbox, Grid, Google Fonts, Responsividade @media)
+7. assets/img/         -> Todas as imagens oficiais extraídas do site https://gecambuy.org/
+8. assets/icons/       -> Ícones vetoriais institucionais (FEMA, Instagram, Facebook, WhatsApp)
+
+Data de Conclusão: Novembro de 2026.
+Assis - SP.

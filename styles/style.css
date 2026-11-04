@@ -1,0 +1,1136 @@
+/* ==========================================================================
+   GRUPO ESCOTEIRO CAMBUY - 469/SP
+   Website Institucional & Informativo
+   Projeto Extensionista: Estatística & Introdução à Computação
+   FEMA - Fundação Educacional do Município de Assis
+
+   Acadêmicos do Grupo:
+   - Arthur Ferreira Vieira
+   - Eduardo Batista dos Santos
+   - Leonardo Borges Cantelle
+   - Lucas Miranda dos Santos
+   - Pedro Gonçalves da Cruz
+
+   Docentes: Profa. Ma. Diomara Martins Reigato Barros & Profa. Sarah Rabelo de Souza
+   ========================================================================== */
+
+/* 1. Importação de Fontes Google Fonts (conforme conteúdo de aula) */
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+/* 2. Variáveis CSS Globais (:root) */
+:root {
+  /* Paleta Oficial do Grupo Escoteiro Cambuy & Movimento Escoteiro */
+  --cor-primaria: #0d5c3a;       /* Verde Escoteiro Cambuy */
+  --cor-primaria-escura: #073823;
+  --cor-primaria-clara: #198754;
+  --cor-secundaria: #f4c430;     /* Amarelo Ouro / Dourado Cambuy */
+  --cor-secundaria-hover: #d4a017;
+  --cor-terciaria: #02ccbf;      /* Ciano / Destaque de aula */
+  --cor-fundo: #f8faf9;          /* Fundo suave off-white */
+  --cor-fundo-card: #ffffff;
+  --cor-texto: #2c3e50;          /* Cinza escuro para excelente legibilidade */
+  --cor-texto-suave: #5c6b73;
+  --cor-texto-claro: #f6f6f6;
+  --cor-borda: #e2e8f0;
+  --cor-hover: #1b262c;
+
+  /* Cores Temáticas dos Ramos Escoteiros */
+  --cor-ramo-lobinho: #0056b3;   /* Azul Royal Lobinho */
+  --cor-ramo-escoteiro: #0d5c3a; /* Verde Tropa Escoteira */
+  --cor-ramo-senior: #c01745;    /* Vinho / Grená Ramo Sênior */
+  --cor-ramo-pioneiro: #d35400;  /* Vermelho / Âmbar Clã Pioneiro */
+
+  /* Tipografia */
+  --fonte-primaria: 'Krona One', sans-serif;
+  --fonte-secundaria: 'Montserrat', sans-serif;
+
+  /* Espaçamentos e Layout */
+  --container-max-width: 1200px;
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+  --sombra-card: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --transicao: all 0.3s ease;
+}
+
+/* 3. Reset CSS e Box Model (Box Sizing Border-Box) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fonte-secundaria);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. Cabeçalho e Barra de Navegação Semântica */
+.cabecalho {
+  background: linear-gradient(135deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%);
+  color: var(--cor-texto-claro);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.cabecalho__container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cabecalho__logo-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--cor-texto-claro);
+}
+
+.cabecalho__logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.cabecalho__titulo-grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho__nome {
+  font-family: var(--fonte-primaria);
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  color: var(--cor-secundaria);
+  line-height: 1.2;
+}
+
+.cabecalho__subtitulo {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #d1fae5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cabecalho__menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+}
+
+.cabecalho__menu__link {
+  font-family: var(--fonte-secundaria);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cor-texto-claro);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transicao);
+  position: relative;
+  display: inline-block;
+}
+
+.cabecalho__menu__link:hover,
+.cabecalho__menu__link.ativo {
+  background-color: rgba(244, 196, 48, 0.2);
+  color: var(--cor-secundaria);
+}
+
+.cabecalho__menu__link.ativo::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 15%;
+  width: 70%;
+  height: 3px;
+  background-color: var(--cor-secundaria);
+  border-radius: 2px;
+}
+
+/* 5. Conteúdo Principal e Container Geral */
+main {
+  flex: 1;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* 6. Hero Section / Seção de Apresentação (Flexbox de Aula) */
+.apresentacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 3.5rem 1.5rem;
+  background: linear-gradient(180deg, rgba(13, 92, 58, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: var(--border-radius-lg);
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.apresentacao__conteudo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tag-destaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--cor-secundaria);
+  color: var(--cor-primaria-escura);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  width: fit-content;
+  letter-spacing: 0.5px;
+}
+
+.apresentacao__conteudo__titulo {
+  font-family: var(--fonte-primaria);
+  font-size: 2.3rem;
+  color: var(--cor-primaria-escura);
+  line-height: 1.25;
+}
+
+.titulo-destaque {
+  color: var(--cor-primaria);
+  display: block;
+}
+
+.titulo-destaque-dourado {
+  color: #b7791f;
+}
+
+.apresentacao__conteudo__texto {
+  font-family: var(--fonte-secundaria);
+  font-size: 1.125rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.7;
+}
+
+.apresentacao_links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.apresentacao_links_link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  font-family: var(--fonte-secundaria);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--border-radius-sm);
+  border: 2px solid var(--cor-primaria);
+  transition: var(--transicao);
+  box-shadow: 0 4px 10px rgba(13, 92, 58, 0.25);
+  cursor: pointer;
+}
+
+.apresentacao_links_link:hover {
+  background-color: var(--cor-primaria-escura);
+  border-color: var(--cor-primaria-escura);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(13, 92, 58, 0.35);
+}
+
+.apresentacao_links_link.secundario {
+  background-color: transparent;
+  color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  box-shadow: none;
+}
+
+.apresentacao_links_link.secundario:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+}
+
+.apresentacao_links_link.dourado {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-primaria-escura);
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 4px 10px rgba(244, 196, 48, 0.35);
+}
+
+.apresentacao_links_link.dourado:hover {
+  background-color: var(--cor-secundaria-hover);
+  border-color: var(--cor-secundaria-hover);
+}
+
+.apresentacao__imagem-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.apresentacao__imagem {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: var(--border-radius-md);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.12));
+  transition: var(--transicao);
+}
+
+.apresentacao__imagem:hover {
+  transform: scale(1.02);
+}
+
+/* 7. Seções Informativas, Cards e Destaques */
+.secao {
+  margin-bottom: 4rem;
+}
+
+.secao__cabecalho {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.secao__titulo {
+  font-family: var(--fonte-primaria);
+  font-size: 1.9rem;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 0.75rem;
+  position: relative;
+  display: inline-block;
+}
+
+.secao__titulo::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: var(--cor-secundaria);
+  margin: 0.6rem auto 0 auto;
+  border-radius: 2px;
+}
+
+.secao__subtitulo {
+  font-size: 1.1rem;
+  color: var(--cor-texto-suave);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Áreas de Desenvolvimento (6 Áreas) */
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.area-card {
+  background-color: var(--cor-fundo-card);
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--sombra-card);
+  text-align: center;
+  border-top: 4px solid var(--cor-primaria);
+  transition: var(--transicao);
+}
+
+.area-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
+  border-top-color: var(--cor-secundaria);
+}
+
+.area-card__numero {
+  font-family: var(--fonte-primaria);
+  font-size: 1.8rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.area-card__titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  margin-bottom: 0.5rem;
+}
+
+.area-card__descricao {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Banner de Reconhecimento / Certificação Ouro UEB */
+.banner-ouro {
+  background: linear-gradient(135deg, #1b3a2b 0%, #0d5c3a 100%);
+  color: var(--cor-texto-claro);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  box-shadow: 0 10px 25px rgba(13, 92, 58, 0.25);
+  margin-bottom: 3.5rem;
+  border-left: 8px solid var(--cor-secundaria);
+}
+
+.banner-ouro__conteudo {
+  flex: 2;
+}
+
+.banner-ouro__selo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.banner-ouro__selo img {
+  max-width: 220px;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+}
+
+.banner-ouro__titulo {
+  font-family: var(--fonte-primaria);
+  font-size: 1.6rem;
+  color: var(--cor-secundaria);
+  margin-bottom: 1rem;
+}
+
+.banner-ouro__texto {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  margin-bottom: 1.25rem;
+}
+
+/* Grid de Ramos Escoteiros */
+.ramos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.ramo-card {
+  background-color: var(--cor-fundo-card);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+  transition: var(--transicao);
+  display: flex;
+  flex-direction: column;
+  border-top: 6px solid var(--cor-primaria);
+}
+
+.ramo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-hover);
+}
+
+.ramo-card.lobinho { border-top-color: var(--cor-ramo-lobinho); }
+.ramo-card.escoteiro { border-top-color: var(--cor-ramo-escoteiro); }
+.ramo-card.senior { border-top-color: var(--cor-ramo-senior); }
+.ramo-card.pioneiro { border-top-color: var(--cor-ramo-pioneiro); }
+
+.ramo-card__header {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: #fafbfc;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.ramo-card__emblema {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+  transition: var(--transicao);
+}
+
+.ramo-card:hover .ramo-card__emblema {
+  transform: scale(1.08);
+}
+
+.ramo-card__titulo {
+  font-family: var(--fonte-primaria);
+  font-size: 1.35rem;
+  color: var(--cor-texto);
+  margin-bottom: 0.25rem;
+}
+
+.ramo-card.lobinho .ramo-card__titulo { color: var(--cor-ramo-lobinho); }
+.ramo-card.escoteiro .ramo-card__titulo { color: var(--cor-ramo-escoteiro); }
+.ramo-card.senior .ramo-card__titulo { color: var(--cor-ramo-senior); }
+.ramo-card.pioneiro .ramo-card__titulo { color: var(--cor-ramo-pioneiro); }
+
+.ramo-card__idade {
+  display: inline-block;
+  background-color: #edf2f7;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  margin-top: 0.3rem;
+}
+
+.ramo-card__body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ramo-card__lema {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+}
+
+.ramo-card__texto {
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+  line-height: 1.6;
+}
+
+.ramo-card__foto {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+  margin-top: 0.5rem;
+}
+
+/* Galeria de Fotos e Atividades */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.galeria-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--sombra-card);
+  aspect-ratio: 4 / 3;
+  background-color: #eaeaea;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.08);
+}
+
+.galeria-legenda {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 100%);
+  color: #ffffff;
+  padding: 1.2rem 1rem 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* 8. Estilos de Listas de Aula (OL, UL, DL) */
+.bloco-listas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin: 2.5rem 0;
+}
+
+.lista-card {
+  background-color: var(--cor-fundo-card);
+  padding: 2rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--sombra-card);
+}
+
+.lista-card__titulo {
+  font-family: var(--fonte-primaria);
+  font-size: 1.2rem;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--cor-secundaria);
+  padding-bottom: 0.5rem;
+}
+
+.lista-ordenada {
+  list-style-position: inside;
+  padding-left: 0.5rem;
+}
+
+.lista-ordenada li {
+  margin-bottom: 0.75rem;
+  font-size: 0.98rem;
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+.lista-ordenada li strong {
+  color: var(--cor-primaria);
+}
+
+.lista-nao-ordenada {
+  list-style-type: square;
+  padding-left: 1.5rem;
+}
+
+.lista-nao-ordenada li {
+  margin-bottom: 0.75rem;
+  font-size: 0.98rem;
+  color: var(--cor-texto);
+}
+
+/* Lista de Definição (DL, DT, DD) */
+dl.lista-definicao {
+  margin-top: 1rem;
+}
+
+dl.lista-definicao dt {
+  font-weight: 700;
+  color: var(--cor-primaria);
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+
+dl.lista-definicao dd {
+  margin-left: 1rem;
+  margin-top: 0.3rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* 9. Tabelas Semânticas de Aula (TABLE, THEAD, TBODY, TR, TH, TD) */
+.tabela-container {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--sombra-card);
+  background-color: var(--cor-fundo-card);
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.tabela-dados thead tr {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  font-weight: 700;
+}
+
+.tabela-dados th,
+.tabela-dados td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-dados tbody tr:nth-child(even) {
+  background-color: #f8faf9;
+}
+
+.tabela-dados tbody tr:hover {
+  background-color: rgba(244, 196, 48, 0.12);
+}
+
+.tabela-dados th {
+  font-family: var(--fonte-secundaria);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.badge-cargo {
+  display: inline-block;
+  background-color: #e2f4eb;
+  color: var(--cor-primaria-escura);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--border-radius-sm);
+}
+
+.badge-documento {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--border-radius-sm);
+}
+
+/* 10. Formulários Semânticos de Aula (FORM, INPUT, SELECT, TEXTAREA, BUTTON) */
+.form-card {
+  background-color: var(--cor-fundo-card);
+  padding: 2.5rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--sombra-card);
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.formulario-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--border-radius-sm);
+  padding: 1.5rem;
+}
+
+legend {
+  font-family: var(--fonte-secundaria);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cor-primaria);
+  padding: 0 0.5rem;
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.campo-form:last-child {
+  margin-bottom: 0;
+}
+
+.campo-form label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.campo-form input[type="text"],
+.campo-form input[type="email"],
+.campo-form input[type="tel"],
+.campo-form input[type="date"],
+.campo-form select,
+.campo-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--fonte-secundaria);
+  font-size: 0.95rem;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: var(--border-radius-sm);
+  background-color: #fafbfc;
+  color: var(--cor-texto);
+  transition: var(--transicao);
+}
+
+.campo-form input:focus,
+.campo-form select:focus,
+.campo-form textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(13, 92, 58, 0.15);
+}
+
+.grupo-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.opcao-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.opcao-item input[type="radio"],
+.opcao-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-primaria);
+  cursor: pointer;
+}
+
+.botoes-form {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.btn-form {
+  font-family: var(--fonte-secundaria);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: var(--transicao);
+  border: none;
+}
+
+.btn-form.submit {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-claro);
+  box-shadow: 0 4px 10px rgba(13, 92, 58, 0.25);
+}
+
+.btn-form.submit:hover {
+  background-color: var(--cor-primaria-escura);
+  transform: translateY(-2px);
+}
+
+.btn-form.reset {
+  background-color: #e2e8f0;
+  color: var(--cor-texto);
+}
+
+.btn-form.reset:hover {
+  background-color: #cbd5e1;
+}
+
+/* 11. Seção de Apoio e Parceiros */
+.parceiros-bloco {
+  background-color: var(--cor-fundo-card);
+  padding: 2.5rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--sombra-card);
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.parceiros-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.parceiro-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 180px;
+}
+
+.parceiro-item img {
+  max-height: 70px;
+  max-width: 160px;
+  object-fit: contain;
+  filter: grayscale(20%);
+  transition: var(--transicao);
+}
+
+.parceiro-item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.06);
+}
+
+.parceiro-item span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+/* 12. Caixa de Observação Acadêmica (Exigência do Projeto) */
+.observacao-academicos {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border-radius: var(--border-radius-md);
+  padding: 2rem;
+  margin: 3rem 0 1rem 0;
+  border-left: 6px solid var(--cor-secundaria);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.observacao-academicos__titulo {
+  font-family: var(--fonte-primaria);
+  font-size: 1.15rem;
+  color: var(--cor-secundaria);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.observacao-academicos__texto {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.observacao-academicos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  list-style: none;
+  margin-bottom: 1rem;
+}
+
+.observacao-academicos__lista li {
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  border-left: 3px solid var(--cor-terciaria);
+}
+
+.observacao-academicos__rodape-info {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+}
+
+/* 13. Rodapé do Site (.rodape de Aula) */
+.rodape {
+  background-color: var(--cor-primaria-escura);
+  color: var(--cor-texto-claro);
+  padding: 3rem 1.5rem 1.5rem 1.5rem;
+  margin-top: auto;
+}
+
+.rodape__container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.rodape__coluna h3 {
+  font-family: var(--fonte-primaria);
+  font-size: 1.1rem;
+  color: var(--cor-secundaria);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.rodape__coluna h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background-color: var(--cor-secundaria);
+}
+
+.rodape__coluna p {
+  font-size: 0.92rem;
+  color: #d1fae5;
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+.rodape__links {
+  list-style: none;
+}
+
+.rodape__links li {
+  margin-bottom: 0.5rem;
+}
+
+.rodape__links a {
+  color: #d1fae5;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: var(--transicao);
+}
+
+.rodape__links a:hover {
+  color: var(--cor-secundaria);
+  padding-left: 5px;
+}
+
+.rodape__redes {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.rede-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--cor-secundaria);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: var(--transicao);
+}
+
+.rede-icon:hover {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-primaria-escura);
+  transform: translateY(-3px);
+}
+
+.rede-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rodape__direitos {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  color: #a7f3d0;
+}
+
+/* 14. Consultas de Mídia / Responsividade (@media de Aula) */
+@media (max-width: 1100px) {
+  .cabecalho__container {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .cabecalho__menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .apresentacao {
+    flex-direction: column;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .apresentacao__conteudo {
+    align-items: center;
+  }
+
+  .apresentacao_links {
+    justify-content: center;
+  }
+
+  .banner-ouro {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .apresentacao__conteudo__titulo {
+    font-size: 1.8rem;
+  }
+
+  .secao__titulo {
+    font-size: 1.5rem;
+  }
+
+  .cabecalho__menu {
+    gap: 0.5rem;
+  }
+
+  .cabecalho__menu__link {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .form-card {
+    padding: 1.5rem;
+  }
+
+  .botoes-form {
+    flex-direction: column;
+  }
+
+  .btn-form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecalho__nome {
+    font-size: 1.05rem;
+  }
+
+  .apresentacao__conteudo__titulo {
+    font-size: 1.5rem;
+  }
+
+  .apresentacao_links_link {
+    width: 100%;
+  }
+
+  .area-card {
+    padding: 1.25rem 1rem;
+  }
+}
